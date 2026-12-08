@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Red Dirt — Burley Builds</title>
-<meta name="description" content="Red Dirt games from Burley Builds. Each game is its own payment in Australia, shown as AUD. No ads. Short films and pictures of the games that are already built.">
+<meta name="description" content="Red Dirt games from Burley Builds. Each game is AUD 5.89. No ads. The menu in each game links to the other games. Some games are in 46 languages. Australian English comes first.">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <style>
   :root {
@@ -32,7 +32,9 @@
     font-family: var(--sans);
     font-size: 18px;
     line-height: 1.6;
+    text-rendering: optimizeLegibility;
   }
+  ::selection { background: #ead7a4; color: var(--ink); }
   a { color: var(--dirt); }
   a:hover { color: var(--deep); }
   img, video { max-width: 100%; display: block; }
@@ -46,18 +48,18 @@
     border-bottom: 1px solid var(--line);
   }
   .bar-inner { display: flex; justify-content: space-between; align-items: center; gap: 18px; min-height: 64px; }
-  .brand { display: flex; align-items: center; gap: 12px; font-family: var(--serif); font-size: 22px; }
+  .brand { display: flex; align-items: center; gap: 12px; font-family: var(--serif); font-size: 22px; letter-spacing: -0.02em; text-decoration: none; color: var(--ink); }
   .brand img { width: 36px; height: 36px; }
   .brand small { display: block; font-family: var(--sans); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
   nav { display: flex; flex-wrap: wrap; gap: 8px 18px; }
   nav a { color: var(--muted); text-decoration: none; font-size: 15px; padding: 4px 0; border-bottom: 1px solid transparent; }
   nav a:hover { color: var(--ink); border-bottom-color: var(--gold); }
-  section, #games { scroll-margin-top: 88px; }
+  section, #games, article { scroll-margin-top: 88px; }
   .hero { display: grid; grid-template-columns: 1.3fr 0.8fr; gap: 48px; align-items: end; padding: 64px 0 28px; }
   h1 { font-family: var(--serif); font-weight: 500; font-size: clamp(42px, 6vw, 68px); line-height: 0.98; letter-spacing: -0.03em; margin: 0 0 16px; }
   .lede { font-size: 21px; color: var(--muted); margin: 0 0 22px; max-width: 40rem; }
   .promises { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
-  .promises li { background: rgba(255, 250, 243, 0.9); border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; font-size: 15px; }
+  .promises li { background: rgba(255, 250, 243, 0.9); border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; font-size: 15px; box-shadow: 0 1px 0 rgba(255, 255, 255, 0.8) inset; }
   .panel { background: var(--deep); color: #f6f1e6; border-radius: 24px; padding: 26px 24px 22px; box-shadow: var(--shadow); }
   .panel strong { display: block; font-family: var(--serif); font-size: 28px; font-weight: 500; line-height: 1.15; }
   .panel p { margin: 10px 0 0; color: #f0e4d4; font-size: 15px; }
@@ -66,6 +68,22 @@
   h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(32px, 4vw, 46px); letter-spacing: -0.03em; line-height: 1.05; margin: 0 0 12px; }
   .intro { max-width: 44rem; color: var(--muted); margin: 0 0 28px; }
   .eyebrow { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dirt); margin: 0 0 8px; }
+  .trio { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+  .card { grid-column: span 2; background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 22px; box-shadow: var(--shadow); }
+  .card:nth-child(4), .card:nth-child(5) { grid-column: span 3; }
+  .card h3 { font-family: var(--serif); font-weight: 500; font-size: 26px; margin: 8px 0; }
+  .card p { margin: 0; color: var(--muted); }
+  .mark { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; color: white; font-family: var(--serif); background: var(--dirt); }
+  .index { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 18px; margin: 0; padding: 0; list-style: none; }
+  .index a {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+    text-decoration: none; color: var(--ink);
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    padding: 12px 16px; box-shadow: var(--shadow);
+  }
+  .index a:hover { border-color: var(--gold); }
+  .index strong { font-family: var(--serif); font-weight: 500; font-size: 20px; }
+  .index span { color: var(--muted); font-size: 14px; white-space: nowrap; }
   .game { background: var(--card); border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow); overflow: hidden; margin: 0 0 22px; }
   .stage { display: grid; grid-template-columns: 1.4fr 0.9fr; background: #1c140f; }
   .stage img, .game video, .solo img { width: 100%; aspect-ratio: 16/9; object-fit: cover; background: #1c140f; }
@@ -73,6 +91,7 @@
   .copy h3 { font-family: var(--serif); font-weight: 500; font-size: 30px; margin: 0 0 6px; }
   .copy p { margin: 0 0 10px; color: var(--muted); }
   .price { color: var(--dirt); font-weight: 650; }
+  .langs { font-size: 14px; letter-spacing: 0.04em; color: var(--deep); }
   .meta { font-size: 14px; color: var(--muted); }
   .meta a { margin-right: 14px; }
   .soon { letter-spacing: 0.06em; text-transform: uppercase; font-size: 13px; color: var(--gold); font-weight: 650; }
@@ -81,7 +100,12 @@
   @media (max-width: 860px) {
     .bar-inner { align-items: flex-start; padding: 12px 0; }
     nav { width: 100%; }
-    .hero, .stage { grid-template-columns: 1fr; }
+    .hero, .stage, .index { grid-template-columns: 1fr; }
+    .trio { grid-template-columns: 1fr; }
+    .card, .card:nth-child(4), .card:nth-child(5) { grid-column: auto; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
   }
 </style>
 </head>
@@ -89,47 +113,104 @@
 <a class="skip" href="#games">Skip to the games</a>
 <header class="bar">
   <div class="wrap bar-inner">
-    <div class="brand"><img src="icon.svg" alt=""><span>Red Dirt<small>Burley Builds · No ads</small></span></div>
+    <a class="brand" href="#top"><img src="icon.svg" alt=""><span>Red Dirt<small>Burley Builds · No ads</small></span></a>
     <nav>
-      <a href="#stores">In the stores</a>
-      <a href="#soon">Coming soon</a>
-      <a href="#games">All games</a>
+      <a href="#games">Games</a>
+      <a href="#price">AUD 5.89</a>
+      <a href="#languages">Languages</a>
+      <a href="#ours">Our games</a>
     </nav>
   </div>
 </header>
-<div class="wrap">
+<div class="wrap" id="top">
   <section class="hero">
     <div>
-      <h1>Quiet puzzles, one payment each.</h1>
-      <p class="lede">Red Dirt is a set of grown-up games from Burley Builds. Each game has its own price. Australia comes first, and the amount shown is AUD. The store takes the payment. The game does not ask again. There are no ads and no advertising id.</p>
+      <h1>Quiet puzzles. One price.</h1>
+      <p class="lede">Red Dirt is a set of grown-up games from Burley Builds. Every Red Dirt game is AUD 5.89. There are no ads and no advertising id. Australia comes first. The store takes the payment. The game does not ask again.</p>
       <ul class="promises">
+        <li>AUD 5.89</li>
         <li>No ads</li>
-        <li>One payment</li>
-        <li>AUD</li>
+        <li>Our games, in the menu</li>
+        <li>46 languages, where the game has them</li>
         <li>Australia first</li>
-        <li>Offline once it is there</li>
       </ul>
     </div>
-    <aside class="panel">
-      <strong>Each game stands on its own.</strong>
-      <p>A new Red Dirt game is <b>AUD 5.89</b>. Vector Grid Deluxe and Lexicon Word Puzzle stay at the Australia price they were published with, AUD 5.89. Red Dirt Solitaire is a free download. Its full game is one payment of AUD 5.89.</p>
-      <p>The short films are the games themselves. A price is not burned into a film. The price sits here, beside the game.</p>
+    <aside class="panel" id="price">
+      <strong>AUD 5.89. No ads.</strong>
+      <p>That is the price of every Red Dirt game. Vector Grid Deluxe and Lexicon Word Puzzle stay at the Australia price they were published with, AUD 5.89.</p>
+      <p>Red Dirt Solitaire is free to download. The full game is one payment of <b>AUD 5.89</b>. The first 10 hands are free.</p>
+      <p>The short films show the play. A price is not in a film. The price sits here, beside the game.</p>
     </aside>
   </section>
 
   <section>
-    <p class="eyebrow">The same road</p>
-    <h2>One journey, a different puzzle.</h2>
-    <p class="intro">The road is the same. Australia comes first, then Asia, Europe, Africa, North America, South America, and Antarctica. One animal from the continent you are on crosses the bottom of the screen. It does not take a tap, and it does not change the puzzle. New levels arrive one at a time, in a way you can watch. The first five levels of a new game teach a single step each. After that, a level is easy, medium, hard, or very difficult.</p>
+    <p class="eyebrow">How the games sit together</p>
+    <h2>The same care, a different puzzle.</h2>
+    <div class="trio">
+      <article class="card">
+        <div class="mark">1</div>
+        <h3>One payment</h3>
+        <p>Each game is its own download at AUD 5.89. There is nothing else to buy inside the game, and the game does not ask for the money.</p>
+      </article>
+      <article class="card">
+        <div class="mark">2</div>
+        <h3>No ads</h3>
+        <p>No adverts, and no advertising id. Once the game is on the device, it plays on its own.</p>
+      </article>
+      <article class="card">
+        <div class="mark">3</div>
+        <h3>Our games</h3>
+        <p>The only links from one game to another sit in the menu, under Our games, so a player can enjoy the rest of the set.</p>
+      </article>
+      <article class="card">
+        <div class="mark">4</div>
+        <h3>46 languages</h3>
+        <p>Australian English comes first. Where a game has the language pack, the words are in 46 languages. A line that has no translation stays in English.</p>
+      </article>
+      <article class="card">
+        <div class="mark">5</div>
+        <h3>The road</h3>
+        <p>Australia comes first, then Asia, Europe, Africa, North America, South America, and Antarctica. One animal from that continent crosses the bottom. It never takes a tap, and it never changes the puzzle. The first five levels teach one step each. After that, a level is easy, medium, hard, or very difficult.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="languages">
+    <p class="eyebrow">Words</p>
+    <h2>Australian English first.</h2>
+    <p class="intro">Nine games carry the 46 languages: Red Dirt Mahjong, Red Dirt Sudoku, Red Dirt Puzzle Pieces, Red Dirt Block Puzzle, Red Dirt Picture Reveal, Red Dirt Hidden Objects, Red Dirt Cards, Red Dirt Number Slide, and Red Dirt Pins. Red Dirt Word stays in Australian English only. Red Dirt Crossword, Red Dirt Paint by Numbers, and Red Dirt Solitaire stay in Australian English.</p>
+  </section>
+
+  <section id="ours">
+    <p class="eyebrow">In the menu</p>
+    <h2>Our games.</h2>
+    <p class="intro">Inside each game, Our games names every game already built, and it skips the game you are already in. A game on a store opens only the store that copy is on. A game that is not on a store yet says Coming soon, and that button does nothing. The list below is the same set, on this page.</p>
+    <ul class="index">
+      <li><a href="#vector"><strong>Vector Grid Deluxe</strong><span>In the stores</span></a></li>
+      <li><a href="#lexicon"><strong>Lexicon Word Puzzle</strong><span>In the stores</span></a></li>
+      <li><a href="#solitaire"><strong>Red Dirt Solitaire</strong><span>In the stores</span></a></li>
+      <li><a href="#sudoku"><strong>Red Dirt Sudoku</strong><span>In the stores</span></a></li>
+      <li><a href="#mahjong"><strong>Red Dirt Mahjong</strong><span>In the stores</span></a></li>
+      <li><a href="#pieces"><strong>Red Dirt Puzzle Pieces</strong><span>Coming soon</span></a></li>
+      <li><a href="#crossword"><strong>Red Dirt Crossword</strong><span>Coming soon</span></a></li>
+      <li><a href="#paint"><strong>Red Dirt Paint by Numbers</strong><span>Coming soon</span></a></li>
+      <li><a href="#blocks"><strong>Red Dirt Block Puzzle</strong><span>Coming soon</span></a></li>
+      <li><a href="#reveal"><strong>Red Dirt Picture Reveal</strong><span>Coming soon</span></a></li>
+      <li><a href="#hidden"><strong>Red Dirt Hidden Objects</strong><span>Coming soon</span></a></li>
+      <li><a href="#cards"><strong>Red Dirt Cards</strong><span>Coming soon</span></a></li>
+      <li><a href="#slide"><strong>Red Dirt Number Slide</strong><span>Coming soon</span></a></li>
+      <li><a href="#word"><strong>Red Dirt Word</strong><span>Coming soon</span></a></li>
+      <li><a href="#pins"><strong>Red Dirt Pins</strong><span>Coming soon</span></a></li>
+    </ul>
   </section>
 
   <main id="games">
-    <section id="stores">
+    <section>
       <p class="eyebrow">Already listed</p>
       <h2>In the stores.</h2>
-      <p class="intro">These games are already on a store. A link opens only that store. A game that is not listed yet says Coming soon, and it does not leave this page.</p>
+      <p class="intro">These games are already on a store. A link opens that store. AUD 5.89. No ads.</p>
 
-      <article class="game">
+      <article class="game" id="vector">
         <div class="solo"><img src="snaps/vector.jpg" alt="Vector Grid Deluxe, a board of coloured arrows on a warm ground."></div>
         <div class="copy">
           <h3>Vector Grid Deluxe</h3>
@@ -143,7 +224,7 @@
         </div>
       </article>
 
-      <article class="game">
+      <article class="game" id="lexicon">
         <div class="solo"><img src="snaps/lexicon.jpg" alt="Lexicon Word Puzzle, a letter grid over a picture of the Taj Mahal, with words to find."></div>
         <div class="copy">
           <h3>Lexicon Word Puzzle</h3>
@@ -157,7 +238,7 @@
         </div>
       </article>
 
-      <article class="game">
+      <article class="game" id="solitaire">
         <div class="stage">
           <video controls preload="metadata" playsinline poster="snaps/solitaire.jpg" src="films/solitaire.mp4"></video>
           <img src="snaps/solitaire.jpg" alt="Red Dirt Solitaire, a game of cards laid out on the table.">
@@ -166,6 +247,7 @@
           <h3>Red Dirt Solitaire</h3>
           <p>The download is free. The first 10 hands are free, and TriPeaks is the game you play first. One payment opens the rest of TriPeaks, and Klondike, Spider, FreeCell, and Pyramid.</p>
           <p class="price">Free to download. Full game AUD 5.89. No ads.</p>
+          <p class="langs">Australian English.</p>
           <p class="meta">
             <a href="https://apps.microsoft.com/detail/9NVJWF096ML6">Microsoft Store</a>
             <a href="https://www.amazon.com.au/gp/mas/dl/android?p=com.burleybuilds.solitaire">Amazon Appstore</a>
@@ -174,7 +256,7 @@
         </div>
       </article>
 
-      <article class="game">
+      <article class="game" id="sudoku">
         <div class="stage">
           <video controls preload="metadata" playsinline poster="snaps/sudoku.jpg" src="films/sudoku.mp4"></video>
           <img src="snaps/sudoku.jpg" alt="Red Dirt Sudoku, a number grid on the red dirt table.">
@@ -183,6 +265,7 @@
           <h3>Red Dirt Sudoku</h3>
           <p>A number grid, played at an even pace. The early puzzles show the idea. Later ones ask for more care.</p>
           <p class="price">AUD 5.89. No ads.</p>
+          <p class="langs">46 languages. Australian English first.</p>
           <p class="meta">
             <a href="https://apps.microsoft.com/detail/9NF801BB6MQJ">Microsoft Store</a>
             <a href="https://www.amazon.com.au/gp/mas/dl/android?p=com.burleybuilds.reddirtsudoku">Amazon Appstore</a>
@@ -191,7 +274,7 @@
         </div>
       </article>
 
-      <article class="game">
+      <article class="game" id="mahjong">
         <div class="stage">
           <video controls preload="metadata" playsinline poster="snaps/mahjong.jpg" src="films/mahjong.mp4"></video>
           <img src="snaps/mahjong.jpg" alt="Red Dirt Mahjong, tiles on the table, ready to match.">
@@ -200,6 +283,7 @@
           <h3>Red Dirt Mahjong</h3>
           <p>Match the free tiles and clear the table. The journey starts in Australia. On Windows, the store search is Red Dirt Majong, which is the name that finds the listing.</p>
           <p class="price">AUD 5.89. No ads.</p>
+          <p class="langs">46 languages. Australian English first.</p>
           <p class="meta">
             <a href="https://apps.microsoft.com/search?query=Red%20Dirt%20Majong">Microsoft Store</a>
             <a href="https://www.amazon.com.au/gp/mas/dl/android?p=com.burleybuilds.mahjong">Amazon Appstore</a>
@@ -212,9 +296,9 @@
     <section id="soon">
       <p class="eyebrow">Built</p>
       <h2>Coming soon.</h2>
-      <p class="intro">These games are built. They are not on a store yet. Each one will be its own payment of AUD 5.89. No ads. The store will take the payment. Nothing here opens a shop.</p>
+      <p class="intro">These games are built. They are not on a store yet. Each one is AUD 5.89. No ads. Nothing here opens a shop. Inside the game, Our games is the menu that names the others.</p>
 
-      <article class="game">
+      <article class="game" id="pieces">
         <div class="stage">
           <video controls preload="metadata" playsinline poster="snaps/pieces.jpg" src="films/pieces.mp4"></video>
           <img src="snaps/pieces.jpg" alt="Red Dirt Puzzle Pieces, parts of a picture waiting to join.">
@@ -223,24 +307,26 @@
           <h3>Red Dirt Puzzle Pieces</h3>
           <p>The pieces travel in and join. The pictures were made for this game. One player, or two players at the same table.</p>
           <p class="price">AUD 5.89. No ads.</p>
+          <p class="langs">46 languages. Australian English first.</p>
           <p class="soon">Coming soon</p>
         </div>
       </article>
 
-      <article class="game">
+      <article class="game" id="crossword">
         <div class="stage">
           <video controls preload="metadata" playsinline poster="snaps/crossword.jpg" src="films/crossword.mp4"></video>
           <img src="snaps/crossword.jpg" alt="Red Dirt Crossword, a grid of clues on the table.">
         </div>
         <div class="copy">
           <h3>Red Dirt Crossword</h3>
-          <p>Original clues, written to be fair. Australian English. A word settles into the grid when it is ready.</p>
+          <p>Original clues, written to be fair. A word settles into the grid when it is ready.</p>
           <p class="price">AUD 5.89. No ads.</p>
+          <p class="langs">Australian English.</p>
           <p class="soon">Coming soon</p>
         </div>
       </article>
 
-      <article class="game">
+      <article class="game" id="paint">
         <div class="stage">
           <video controls preload="metadata" playsinline poster="snaps/paint.jpg" src="films/paint.mp4"></video>
           <img src="snaps/paint.jpg" alt="Red Dirt Paint by Numbers, a painting coming clear square by square.">
@@ -249,11 +335,12 @@
           <h3>Red Dirt Paint by Numbers</h3>
           <p>Original paintings. Fill the marked squares. Two finished lines together give a small cheer, and the picture warms toward the painting.</p>
           <p class="price">AUD 5.89. No ads.</p>
+          <p class="langs">Australian English.</p>
           <p class="soon">Coming soon</p>
         </div>
       </article>
 
-      <article class="game">
+      <article class="game" id="blocks">
         <div class="stage">
           <video controls preload="metadata" playsinline poster="snaps/blocks.jpg" src="films/blocks.mp4"></video>
           <img src="snaps/blocks.jpg" alt="Red Dirt Block Puzzle, four-square blocks above the well.">
@@ -262,11 +349,12 @@
           <h3>Red Dirt Block Puzzle</h3>
           <p>Four-square blocks fall. Turn one, set it down, and clear a full line. The colours and the lessons were made for this game.</p>
           <p class="price">AUD 5.89. No ads.</p>
+          <p class="langs">46 languages. Australian English first.</p>
           <p class="soon">Coming soon</p>
         </div>
       </article>
 
-      <article class="game">
+      <article class="game" id="reveal">
         <div class="stage">
           <video controls preload="metadata" playsinline poster="snaps/reveal.jpg" src="films/reveal.mp4"></video>
           <img src="snaps/reveal.jpg" alt="Red Dirt Picture Reveal, a grid filling in toward a picture.">
@@ -275,11 +363,12 @@
           <h3>Red Dirt Picture Reveal</h3>
           <p>Each row and column has a count. Fill the right squares and an original picture appears. The grids were drawn for this game.</p>
           <p class="price">AUD 5.89. No ads.</p>
+          <p class="langs">46 languages. Australian English first.</p>
           <p class="soon">Coming soon</p>
         </div>
       </article>
 
-      <article class="game">
+      <article class="game" id="hidden">
         <div class="stage">
           <video controls preload="metadata" playsinline poster="snaps/hidden.jpg" src="films/hidden.mp4"></video>
           <img src="snaps/hidden.jpg" alt="Red Dirt Hidden Objects, a painted scene with things to find.">
@@ -288,11 +377,12 @@
           <h3>Red Dirt Hidden Objects</h3>
           <p>A painted scene, and a short list of things to find. A find rings and ticks. The pictures were made for this game.</p>
           <p class="price">AUD 5.89. No ads.</p>
+          <p class="langs">46 languages. Australian English first.</p>
           <p class="soon">Coming soon</p>
         </div>
       </article>
 
-      <article class="game">
+      <article class="game" id="cards">
         <div class="stage">
           <video controls preload="metadata" playsinline poster="snaps/cards.jpg" src="films/cards.mp4"></video>
           <img src="snaps/cards.jpg" alt="Red Dirt Cards, a hand of cards on the table.">
@@ -301,11 +391,12 @@
           <h3>Red Dirt Cards</h3>
           <p>Hearts, Spades, and Cribbage at one table. The first five levels teach one step each, then the ordinary games begin.</p>
           <p class="price">AUD 5.89. No ads.</p>
+          <p class="langs">46 languages. Australian English first.</p>
           <p class="soon">Coming soon</p>
         </div>
       </article>
 
-      <article class="game">
+      <article class="game" id="slide">
         <div class="stage">
           <video controls preload="metadata" playsinline poster="snaps/slide.jpg" src="films/slide.mp4"></video>
           <img src="snaps/slide.jpg" alt="Red Dirt Number Slide, numbered tiles with one space to move.">
@@ -314,32 +405,35 @@
           <h3>Red Dirt Number Slide</h3>
           <p>Slide the numbers into order. One space, one move at a time. The boards were written for this game.</p>
           <p class="price">AUD 5.89. No ads.</p>
+          <p class="langs">46 languages. Australian English first.</p>
           <p class="soon">Coming soon</p>
         </div>
       </article>
 
-      <article class="game">
+      <article class="game" id="word">
         <div class="stage">
           <video controls preload="metadata" playsinline poster="snaps/word.jpg" src="films/word.mp4"></video>
           <img src="snaps/word.jpg" alt="Red Dirt Word, letter tiles on the red dirt table.">
         </div>
         <div class="copy">
           <h3>Red Dirt Word</h3>
-          <p>A word to find, in Australian English. The letters travel into place. This game stays in Australian English.</p>
+          <p>A word to find, in Australian English. The letters travel into place. This game stays in Australian English only.</p>
           <p class="price">AUD 5.89. No ads.</p>
+          <p class="langs">Australian English only.</p>
           <p class="soon">Coming soon</p>
         </div>
       </article>
 
-      <article class="game">
+      <article class="game" id="pins">
         <div class="stage">
           <video controls preload="metadata" playsinline poster="snaps/pins.jpg" src="films/pins.mp4"></video>
           <img src="snaps/pins.jpg" alt="Red Dirt Pins, pegs on a board.">
         </div>
         <div class="copy">
           <h3>Red Dirt Pins</h3>
-          <p>Pegs on a board. The first five levels teach how a peg moves. One player against the game, or two players at the same table. The words are in 46 languages.</p>
+          <p>Pegs on a board. The first five levels teach how a peg moves. One player, or two players at the same table.</p>
           <p class="price">AUD 5.89. No ads.</p>
+          <p class="langs">46 languages. Australian English first.</p>
           <p class="soon">Coming soon</p>
         </div>
       </article>
@@ -347,7 +441,7 @@
   </main>
 
   <footer>
-    Red Dirt. Burley Builds. Each game is its own payment. Australia comes first, and the amount is AUD. No ads and no advertising id. The store takes the payment. A game that is not on a store yet says Coming soon. The films show the play. They do not show a price.
+    Red Dirt. Burley Builds. Every Red Dirt game is AUD 5.89. No ads and no advertising id. The store takes the payment. Inside each game, Our games is the menu that links to the other games. Australian English comes first. Nine games are in 46 languages. Red Dirt Word stays in Australian English only. A game that is not on a store yet says Coming soon. The films show the play. They do not show a price.
   </footer>
 </div>
 <script>
